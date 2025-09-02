@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mors Terminal</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo">
+                <div>╔══════════════════════════════════════╗</div>
+                <div>║        MORS TERMINAL v2.1.4        ║</div>
+                <div>║     QUANTUM NEURAL INTERFACE       ║</div>
+                <div>╚══════════════════════════════════════╝</div>
+            </div>
+            <div class="boot-text">Initializing quantum processors...</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="boot-subtext">Neural link synchronization in progress...</div>
+        </div>
+    </div>
+
+    <div id="terminal" class="terminal hidden">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="terminal-title">║ MORS TERMINAL ║</div>
+            </div>
+            <div class="header-right">
+                <div class="status-info">║ Neural Link: ACTIVE │ Security: MAXIMUM ║</div>
+            </div>
+        </div>
+
+        <!-- Terminal content -->
+        <div id="terminal-content" class="terminal-content">
+            <!-- Initial boot messages will be added by JavaScript -->
+        </div>
+
+        <!-- Input area -->
+        <div class="input-area">
+            <div class="input-line">
+                <span class="prompt">~/mors$ </span>
+                <input type="text" id="command-input" class="command-input" placeholder="Enter command..." autocomplete="off">
+            </div>
+            <div class="footer-info">
+                ║ MORS: Military Operational Response System │ Quantum-Encrypted Neural Interface │ Classification: TOP SECRET ║
+            </div>
+            <div class="copyright">
+                © 2024 MORS Technologies. All Rights Reserved. Unauthorized access is prohibited.
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

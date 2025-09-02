@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #000;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Boot Screen */
+.boot-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #000;
+}
+
+.boot-content {
+    text-align: center;
+}
+
+.boot-logo {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+.boot-text {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.progress-bar {
+    width: 300px;
+    height: 8px;
+    background-color: #333;
+    border: 1px solid #fff;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #fff;
+    width: 0%;
+    animation: progress 2s ease-in-out forwards;
+}
+
+.boot-subtext {
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+/* Terminal */
+.terminal {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #000;
+    position: relative;
+}
+
+.terminal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #333 0%, #000 50%, #333 100%);
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Header */
+.header {
+    background-color: #000;
+    border-bottom: 1px solid #fff;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.terminal-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.status-info {
+    font-size: 0.8rem;
+}
+
+/* Terminal Content */
+.terminal-content {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: #000;
+}
+
+.terminal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+    background: #fff;
+    border-radius: 4px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}
+
+/* Terminal Lines */
+.terminal-line {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.2rem;
+}
+
+.system-line {
+    color: #fff;
+    animation: pulse 2s infinite;
+}
+
+.system-line .tag {
+    color: #999;
+}
+
+.command-line {
+    color: #fff;
+}
+
+.output-line {
+    color: #fff;
+    white-space: pre-wrap;
+}
+
+.error-line {
+    color: #999;
+}
+
+.error-line .tag {
+    color: #666;
+}
+
+.matrix-line {
+    color: #fff;
+    animation: pulse 2s infinite;
+}
+
+.hack-line {
+    color: #fff;
+}
+
+.hack-line .tag {
+    color: #999;
+}
+
+.scan-line {
+    color: #fff;
+}
+
+.scan-line .tag {
+    color: #999;
+}
+
+.monitor-box {
+    border: 1px solid #fff;
+    padding: 1rem;
+    margin: 0.5rem 0;
+}
+
+.monitor-title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.monitor-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.monitor-exit {
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* Input Area */
+.input-area {
+    background-color: #000;
+    border-top: 1px solid #fff;
+    padding: 0.5rem 1rem;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.prompt {
+    color: #fff;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.command-input::placeholder {
+    color: #666;
+}
+
+.footer-info {
+    font-size: 0.7rem;
+    color: #999;
+    border-top: 1px solid #333;
+    padding-top: 0.3rem;
+    margin-bottom: 0.3rem;
+}
+
+.copyright {
+    font-size: 0.7rem;
+    color: #666;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .boot-logo {
+        font-size: 1rem;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .monitor-content {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
